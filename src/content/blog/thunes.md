@@ -1,42 +1,42 @@
 ---
-title: 'Thunes, une appli pour suivre son patrimoine sans rien envoyer sur internet'
-description: "Livret A, PEA, assurance vie, crypto, immobilier, budget : une application de bureau qui rassemble tout, chiffrée et stockée uniquement sur mon ordinateur."
+title: 'Thunes, an app to track your net worth without sending anything online'
+description: "Savings accounts, PEA, life insurance, crypto, real estate, budget: a desktop app that brings everything together, encrypted and stored only on my computer."
 pubDate: '2026-12-08'
 heroImage: '/blog/thunes.jpg'
 ---
 
-Comme beaucoup de monde, j'avais mes économies éparpillées un peu partout : un Livret A d'un côté, un PEA de l'autre, une assurance vie, un peu de crypto, un crédit immobilier… Pour savoir où j'en étais, il fallait ouvrir cinq sites et remplir un tableur à la main. Les applis qui font ça existent, mais elles veulent presque toutes que je leur confie mes identifiants bancaires et mes données sur leurs serveurs.
+Like a lot of people, I had my savings scattered all over the place: a Livret A here, a PEA there, a life insurance contract, a bit of crypto, a mortgage… To know where I stood, I had to open five websites and fill in a spreadsheet by hand. Apps that do this exist, but almost all of them want my bank credentials and my data on their servers.
 
-**Thunes** est ma réponse à ça : une application de bureau (Ubuntu d'abord, mais aussi Mac et Windows) qui rassemble tout mon patrimoine, et qui ne l'envoie nulle part.
+**Thunes** is my answer to that: a desktop app (Ubuntu first, but also Mac and Windows) that brings my whole net worth together, and sends it nowhere.
 
-## Ce qu'elle fait
+## What it does
 
-- **Une vue d'ensemble** : patrimoine net, son évolution, la répartition entre les placements, ce que j'épargne chaque mois et la prochaine échéance à ne pas rater.
-- **Les comptes et placements** : livrets, PEA, compte-titres, assurance vie, PER, crypto. Pour un PEA, on peut saisir les lignes du portefeuille et la valeur se met à jour avec les cours du jour. On peut aussi comparer ses placements à « et si j'avais tout mis sur un Livret A ? ».
-- **L'immobilier et les crédits** : valeur estimée du bien à partir des ventes réelles publiées par l'État (DVF), vrai tableau d'amortissement du prêt, calcul de la plus-value.
-- **Le budget** : les opérations bancaires, rangées par catégorie avec des règles (« tout ce qui contient CARREFOUR va dans Courses »), le salaire, les factures pour un indépendant, le compte commun.
-- **Les objectifs et projections** : plan d'épargne, indépendance financière, simulations de scénarios sur des milliers de trajectoires de marché, avec la fiscalité française.
-- **La famille** : clauses bénéficiaires, donations, succession.
-- **Des rappels** : versement PER avant le 31 décembre, déclaration d'impôts, les 8 ans d'une assurance vie…
+- **An overview**: net worth, how it changes over time, how it is split between investments, how much I save each month and the next deadline not to miss.
+- **Accounts and investments**: savings accounts, PEA, brokerage account, life insurance, PER, crypto. For a PEA, you can enter the portfolio positions and the value updates with the day's prices. You can also compare your investments with "what if I had put everything in a Livret A?".
+- **Real estate and loans**: estimated value of a property based on the actual sales published by the French government (DVF), a real amortization schedule for the loan, capital gain calculation.
+- **Budget**: bank transactions, sorted into categories with rules ("anything containing CARREFOUR goes to Groceries"), salary, invoices for freelancers, the joint account.
+- **Goals and projections**: savings plan, financial independence, scenario simulations over thousands of market paths, with French taxation.
+- **Family**: life insurance beneficiary clauses, gifts, inheritance.
+- **Reminders**: PER contribution before December 31, tax returns, the 8-year mark of a life insurance contract…
 
-Pour remplir tout ça, on peut glisser ses relevés (PDF, CSV, OFX) dans la fenêtre : Thunes les lit, vérifie que les soldes tombent juste au centime et montre un aperçu avant d'enregistrer quoi que ce soit. On peut aussi relier ses comptes bancaires par un agrégateur agréé (Enable Banking) et Coinbase, en lecture seule.
+To fill all this in, you can drop your statements (PDF, CSV, OFX) into the window: Thunes reads them, checks that the balances add up to the cent and shows a preview before saving anything. You can also connect your bank accounts through a licensed aggregator (Enable Banking) and Coinbase, read-only.
 
-Il y a même un petit assistant, désactivé par défaut, à qui on pose des questions en français (« combien j'ai dépensé en restaurants en novembre ? »). Le modèle d'IA tourne sur l'ordinateur, il n'a accès qu'en lecture aux mêmes calculs que les écrans et chaque chiffre de sa réponse est vérifié.
+There is even a small assistant, off by default, that you can ask questions in plain language ("how much did I spend on restaurants in November?"). The AI model runs on the computer, it only has read access to the same calculations as the screens, and every number in its answer is checked.
 
-## Mes données restent chez moi
+## My data stays with me
 
-C'est le principe de base de l'appli : pas de serveur, pas de compte en ligne. Tout est stocké dans une base SQLite chiffrée (SQLCipher, AES-256), dont la clé est dérivée du mot de passe principal. Revers de la médaille : si on oublie le mot de passe, personne ne peut le retrouver.
+That's the core principle of the app: no server, no online account. Everything is stored in an encrypted SQLite database (SQLCipher, AES-256), whose key is derived from the master password. The flip side: if you forget the password, nobody can recover it.
 
-## Sous le capot
+## Under the hood
 
-- **Rust** pour le cœur : la base chiffrée, les calculs, la lecture des relevés PDF, la synchronisation bancaire. Les montants sont stockés en centimes entiers, jamais en nombres à virgule.
-- **Tauri 2** pour en faire une application de bureau légère.
-- **SvelteKit (Svelte 5)** et **ECharts** pour l'interface et les graphiques.
+- **Rust** for the core: the encrypted database, the calculations, reading PDF statements, bank sync. Amounts are stored as integer cents, never as floating-point numbers.
+- **Tauri 2** to turn it into a lightweight desktop app.
+- **SvelteKit (Svelte 5)** and **ECharts** for the interface and the charts.
 
-L'interface est en français, puisque l'appli vise l'épargne et la fiscalité françaises.
+The interface is in French, since the app targets French savings products and French tax rules.
 
-## L'essayer
+## Try it
 
-Le code est sur [GitHub](https://github.com/rmonteil/thunes), sous licence MIT, et la page de présentation sur [thunes.robinmonteil.fr](https://thunes.robinmonteil.fr). Les installateurs (`.deb`, `.dmg`, `.exe`) sont dans les [Releases](https://github.com/rmonteil/thunes/releases/latest), et l'appli se met ensuite à jour toute seule. Sur Mac et Windows, elle n'est pas signée : le système râle au premier lancement, c'est normal.
+The code is on [GitHub](https://github.com/rmonteil/thunes), under the MIT license, and the landing page is at [thunes.robinmonteil.fr](https://thunes.robinmonteil.fr). Installers (`.deb`, `.dmg`, `.exe`) are in the [Releases](https://github.com/rmonteil/thunes/releases/latest), and the app then updates itself. On Mac and Windows it isn't signed: the system complains on first launch, that's expected.
 
-C'est un projet perso, fait d'abord pour mes propres besoins. Il n'a pas vocation à remplacer un conseiller, mais il m'aide déjà à y voir beaucoup plus clair.
+It's a personal project, built first for my own needs. It isn't meant to replace a financial advisor, but it already helps me see things much more clearly.

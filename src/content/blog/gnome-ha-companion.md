@@ -1,30 +1,30 @@
 ---
-title: 'Home Assistant Companion, ma maison dans la barre de GNOME'
-description: "Une extension GNOME Shell qui affiche les capteurs de Home Assistant dans la barre du haut et permet de piloter la maison sans quitter son bureau."
+title: 'Home Assistant Companion, my home in the GNOME top bar'
+description: "A GNOME Shell extension that shows Home Assistant sensors in the top bar and lets you control your home without leaving your desktop."
 pubDate: '2026-12-08'
 heroImage: '/blog/gnome-ha-companion.jpg'
 ---
 
-J'utilise [Home Assistant](https://www.home-assistant.io/) pour la domotique de la maison, et je passe une bonne partie de mes journées sur Ubuntu. Sur le téléphone, l'appli officielle fait très bien le lien entre les deux. Sur l'ordinateur, il fallait ouvrir un onglet du navigateur pour éteindre une lumière ou vérifier la température. D'où cette extension pour GNOME Shell (versions 45 à 50).
+I use [Home Assistant](https://www.home-assistant.io/) for home automation, and I spend a good part of my days on Ubuntu. On the phone, the official app links the two very well. On the computer, I had to open a browser tab to turn off a light or check the temperature. Hence this extension for GNOME Shell (versions 45 to 50).
 
-## Ce qu'elle fait
+## What it does
 
-- **Dans la barre du haut** : les entités de mon choix (température, porte d'entrée, détecteur de mouvement…), avec leur icône et leur valeur, mises à jour en temps réel.
-- **Un menu** pour piloter la maison : allumer et éteindre, régler la luminosité ou le volume avec un curseur, ouvrir les volets, changer la consigne du thermostat, lancer une scène. Les entités peuvent être rangées par pièce, avec un petit graphique des dernières 24 heures à côté des capteurs.
-- **Les caméras** : la vidéo en direct dans le menu, ou une image rafraîchie toutes les deux secondes.
-- **Des règles** du type « quand le mouvement est détecté et qu'il fait nuit, alors fais clignoter l'icône en rouge et ouvre la carte de la caméra ». Une entité peut aussi n'apparaître que quand une règle le demande, par exemple le détecteur de l'entrée seulement quand il y a quelqu'un.
-- **Une carte** qui s'ouvre sous l'entité, avec la caméra, un graphique ou d'autres entités et leurs commandes.
-- **Assist** : on tape une phrase (« éteins la cuisine ») directement dans le menu.
-- **Des raccourcis clavier** pour n'importe quelle action, utilisables partout dans GNOME.
-- **L'ordinateur comme appareil de Home Assistant**, comme le téléphone : il reçoit les notifications avec leurs boutons, et remonte quelques capteurs (écran verrouillé, utilisateur actif, mise en veille, batterie). De quoi écrire une automatisation « je quitte mon bureau, on éteint le bureau ».
-- **Bascule automatique** entre l'adresse interne et l'adresse externe de Home Assistant selon le Wi-Fi, comme l'appli Android.
+- **In the top bar**: the entities of my choice (temperature, front door, motion sensor…), with their icon and value, updated in real time.
+- **A menu** to control the house: turn things on and off, set brightness or volume with a slider, open the blinds, change the thermostat target, run a scene. Entities can be grouped by room, with a small graph of the last 24 hours next to sensors.
+- **Cameras**: live video in the menu, or an image refreshed every two seconds.
+- **Rules** like "when motion is detected and it's night, make the icon blink red and open the camera card". An entity can also show up only when a rule asks for it, for example the entrance motion sensor only when someone is there.
+- **A card** that opens under the entity, with the camera, a graph or other entities and their controls.
+- **Assist**: type a sentence ("turn off the kitchen") right in the menu.
+- **Keyboard shortcuts** for any action, available anywhere in GNOME.
+- **The computer as a Home Assistant device**, just like the phone: it receives notifications with their buttons, and reports a few sensors (screen locked, user active, suspended, battery). Enough to write an automation like "I leave my desk, turn off the office".
+- **Automatic switching** between Home Assistant's internal and external URL depending on the Wi-Fi network, like the Android app.
 
-Les préférences ressemblent aux Paramètres de GNOME, avec une recherche, des suggestions pendant la saisie et un export des réglages. Le jeton d'accès est rangé dans le trousseau GNOME, et l'extension est traduite en français.
+The preferences look like GNOME Settings, with search, suggestions while typing and a settings export. The access token is kept in the GNOME keyring, and the extension is translated into French.
 
-## Sous le capot
+## Under the hood
 
-C'est une extension GNOME Shell classique, en **JavaScript** (GJS), avec **libadwaita** pour les préférences. Elle se connecte à l'API WebSocket de Home Assistant et ne s'abonne qu'aux entités utilisées, sans interroger le serveur en boucle. Elle utilise **NetworkManager** pour savoir si on est à la maison et **libsecret** pour le jeton. Les icônes Material Design de Home Assistant sont incluses.
+It's a classic GNOME Shell extension, in **JavaScript** (GJS), with **libadwaita** for the preferences. It connects to the Home Assistant WebSocket API and only subscribes to the entities in use, without polling the server. It uses **NetworkManager** to know whether you're at home and **libsecret** for the token. Home Assistant's Material Design icons are included.
 
-## L'essayer
+## Try it
 
-Le code est sur [GitHub](https://github.com/rmonteil/gnome-ha-companion), sous licence GPL. Le README explique comment l'installer (un `make install` suffit) et la configurer. C'est un projet perso, fait pour ma maison, mais il devrait marcher avec n'importe quelle installation de Home Assistant.
+The code is on [GitHub](https://github.com/rmonteil/gnome-ha-companion), under the GPL. The README explains how to install it (a `make install` is enough) and set it up. It's a personal project built for my own home, but it should work with any Home Assistant setup.

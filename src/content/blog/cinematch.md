@@ -1,36 +1,36 @@
 ---
-title: 'Cinematch, pour enfin choisir un film à plusieurs'
-description: "Chacun swipe des films et des séries de son côté, et l'appli montre ce que tout le groupe a envie de regarder."
+title: 'Cinematch, to finally pick a movie as a group'
+description: "Everyone swipes through movies and shows on their own, and the app shows what the whole group wants to watch."
 pubDate: '2026-12-08'
 heroImage: '/blog/cinematch.jpg'
 ---
 
-On connaît tous la scène : on s'installe devant la télé, on fait défiler le catalogue pendant vingt minutes, personne n'est d'accord, et on finit par revoir un film qu'on connaît par cœur. **Cinematch** essaie de régler ça avec une idée simple : chacun vote de son côté, sur son téléphone, et l'appli trouve ce qui plaît à tout le monde.
+We all know the scene: you sit down in front of the TV, scroll through the catalog for twenty minutes, nobody agrees, and you end up rewatching a movie you know by heart. **Cinematch** tries to fix that with a simple idea: everyone votes on their own phone, and the app finds what everyone likes.
 
-## Ce qu'elle fait
+## What it does
 
-- **On swipe** : à droite « J'aime », en haut « Pourquoi pas », à gauche « Non merci », en bas « Déjà vu ». Et on peut annuler un vote.
-- **Des groupes** : couple, coloc, potes, famille. On invite les autres par un lien ou un code, sans qu'ils aient besoin de créer un compte : un prénom suffit.
-- **Les matchs** : « Tout le monde aime », « Tout le monde est partant », les meilleurs compromis, et un tirage au sort partagé quand on hésite encore.
-- **La soirée ciné** : un membre lance un compte à rebours de 5, 10 ou 15 minutes pour tout le groupe. À la fin, chacun voit le podium des trois meilleurs matchs et on choisit le film du soir.
-- **Des alertes** : quand tout le groupe aime le même titre, chacun est prévenu, même appli fermée.
-- **Vus ensemble** : après la séance, on range le film dans la liste du groupe et chacun le note. Les genres bien notés remontent ensuite dans les suggestions.
-- **Des filtres communs** : film ou série, durée, note minimale, année, âge des plus jeunes, genres, plateformes (Netflix, Prime Video, Disney+…) ou ambiance (rire, frissonner, pleurer un bon coup, cocooning…).
-- **Un catalogue sans fin**, avec affiches, résumés en français, classification par âge et plateformes disponibles en France, plus les notes IMDb, Rotten Tomatoes et Metacritic.
-- **Le mode « un seul téléphone »**, quand on se passe l'appareil sur le canapé, avec des profils enfants.
+- **Swipe**: right for "Like", up for "Why not", left for "No thanks", down for "Already seen". And you can undo a vote.
+- **Groups**: couple, roommates, friends, family. You invite the others with a link or a code, without them having to create an account: a first name is enough.
+- **Matches**: "Everyone likes it", "Everyone's up for it", the best compromises, and a shared random draw when you still can't decide.
+- **Movie night**: one member starts a 5, 10 or 15 minute countdown for the whole group. At the end, everyone sees the podium of the three best matches and you pick tonight's movie.
+- **Alerts**: when the whole group likes the same title, everyone gets notified, even with the app closed.
+- **Watched together**: after the movie, you file it in the group's list and everyone rates it. Well-rated genres then come up more often in the suggestions.
+- **Shared filters**: movie or series, runtime, minimum rating, release year, age of the youngest viewers, genres, streaming services (Netflix, Prime Video, Disney+…) or mood (laugh, get scared, have a good cry, cozy night…).
+- **An endless catalog**, with posters, summaries, age ratings and streaming availability in France, plus IMDb, Rotten Tomatoes and Metacritic ratings.
+- **"Single phone" mode**, for when you pass the phone around on the couch, with kid profiles.
 
-L'interface est pensée pour le téléphone d'abord, et s'ajoute à l'écran d'accueil comme une vraie appli.
+The interface is designed for phones first, and can be added to the home screen like a real app. It is in French.
 
-## Sous le capot
+## Under the hood
 
-- Un site statique en **JavaScript**, sans framework ni étape de build.
-- **Supabase** pour la base de données (avec des règles d'accès qui réservent chaque groupe à ses membres), la connexion anonyme, le temps réel et les fonctions serveur.
-- **TMDB** pour le catalogue et les plateformes, **OMDb** pour les notes.
-- Le **Web Push** pour les alertes de match.
-- Hébergé sur **Netlify**, avec un déploiement automatique par GitHub Actions qui met d'abord la base à jour, puis publie le site.
+- A static site in plain **JavaScript**, with no framework and no build step.
+- **Supabase** for the database (with access rules that keep each group private to its members), anonymous sign-in, real-time updates and server functions.
+- **TMDB** for the catalog and streaming services, **OMDb** for ratings.
+- **Web Push** for match alerts.
+- Hosted on **Netlify**, with automatic deployment through GitHub Actions that first updates the database, then publishes the site.
 
-Tout tient dans les offres gratuites, ce qui suffit largement pour un groupe d'amis.
+Everything fits in the free tiers, which is plenty for a group of friends.
 
-## L'essayer
+## Try it
 
-L'appli est en ligne sur [cinematch.robinmonteil.fr](https://cinematch.robinmonteil.fr). Créez un groupe, envoyez le lien à ceux avec qui vous regardez la télé, et laissez les matchs décider.
+The app is live at [cinematch.robinmonteil.fr](https://cinematch.robinmonteil.fr). Create a group, send the link to the people you watch TV with, and let the matches decide.
