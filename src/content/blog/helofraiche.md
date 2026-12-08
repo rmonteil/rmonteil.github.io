@@ -1,34 +1,36 @@
 ---
-title: 'hélofraiche, les repas de la semaine choisis en deux minutes'
-description: "Une petite appli web qui planifie les repas de la semaine à partir de mes recettes et sort la liste de courses adaptée à toute la famille."
+title: 'hélofraiche, the week''s meals picked in two minutes'
+description: "A small web app that plans the week's meals from my own recipes and produces a shopping list suited to the whole family."
 pubDate: '2026-12-08'
 heroImage: '/blog/helofraiche.jpg'
 ---
 
-Tous les dimanches, la même question : « qu'est-ce qu'on mange cette semaine ? ». Il faut trouver des plats qui plaisent à tout le monde, y compris aux enfants qui trient les légumes, éviter de refaire la même chose que la semaine dernière, puis écrire la liste de courses. **hélofraiche** s'occupe de tout ça à ma place.
+Every Sunday, the same question: "what are we eating this week?". You have to find dishes everyone likes, including the kids who pick out the vegetables, avoid repeating last week's meals, then write the shopping list. **hélofraiche** does all of that for me.
 
-## Ce qu'elle fait
+## What it does
 
-- **Mes recettes** : je les importe depuis un PDF, une photo ou un simple texte copié-collé. L'appli pré-remplit la fiche (ingrédients, quantités, étapes) et je corrige ce qui doit l'être. La lecture se fait dans le navigateur, sans service payant.
-- **Les groupes** : la famille, des amis… avec les adultes, les enfants et les préférences de chacun (pas épicé, sans légumes, tel ingrédient refusé).
-- **La planification** : je choisis le nombre de repas, l'appli propose des recettes compatibles avec tout le monde, en évitant celles des semaines précédentes. Une recette ne plaît pas ? On la remplace en un clic.
-- **La liste de courses** : quantités adaptées au groupe (un enfant compte pour une demi-portion), ingrédients fusionnés et rangés par rayon, à cocher au magasin.
-- **Une liste partagée** : chaque liste a un lien secret qu'on peut envoyer à qui on veut, sans compte. Ce qui est coché sur un téléphone apparaît en direct sur les autres, et ça marche même sans réseau au fond du supermarché.
-- **Les amis** : deux amis voient les recettes l'un de l'autre et peuvent les copier chez eux en un geste.
-- **L'historique** de tous les plannings.
+- **My recipes**: I import them from a PDF, a photo or plain pasted text. The app pre-fills the recipe (ingredients, quantities, steps) and I fix whatever needs fixing. Reading happens in the browser, with no paid service.
+- **Groups**: family, friends… with adults, children and everyone's preferences (not spicy, no vegetables, a disliked ingredient).
+- **Planning**: I choose the number of meals, the app suggests recipes that work for everyone, avoiding the ones from previous weeks. Don't like a recipe? Swap it in one click.
+- **Shopping list**: quantities adjusted to the group (a child counts as half a portion), ingredients merged and sorted by aisle, to tick off in the store.
+- **A shared list**: each list has a secret link you can send to anyone, no account needed. What gets ticked on one phone shows up live on the others, and it even works without signal at the back of the supermarket.
+- **Friends**: two friends can see each other's recipes and copy them into their own in one tap.
+- **History** of every past plan.
 
-Et un petit bonus : on peut ajouter un chien ou un chat au groupe, et chaque recette indique si on peut leur donner les restes (oui, avec précaution, non), avec les ingrédients en cause. C'est un repère, pas un avis de vétérinaire.
+And a small bonus: you can add a dog or a cat to a group, and each recipe tells you whether you can give them the leftovers (yes, with caution, no), with the ingredients involved. It's a rule of thumb, not veterinary advice.
 
-On peut commencer sans compte, puis relier son compte Google plus tard sans perdre ce qu'on a saisi.
+You can start without an account, then link your Google account later without losing anything.
 
-## Sous le capot
+The app itself is in French.
 
-- **Vue 3** et **TypeScript** pour l'interface, avec Vite.
-- **Hono** pour l'API, dans une fonction Netlify.
-- **Supabase** pour la base de données (Postgres, avec des règles d'accès par utilisateur), la connexion Google et le temps réel de la liste partagée.
-- **pdf.js** et **Tesseract.js** pour lire les recettes en PDF ou en photo, directement dans le navigateur.
-- Hébergé sur **Netlify**. Tout tient dans les offres gratuites.
+## Under the hood
 
-## L'essayer
+- **Vue 3** and **TypeScript** for the interface, with Vite.
+- **Hono** for the API, in a Netlify Function.
+- **Supabase** for the database (Postgres, with per-user access rules), Google sign-in and the live updates of the shared list.
+- **pdf.js** and **Tesseract.js** to read recipes from PDFs or photos, right in the browser.
+- Hosted on **Netlify**. Everything fits in the free tiers.
 
-L'appli est en ligne sur [helofraiche.robinmonteil.fr](https://helofraiche.robinmonteil.fr), gratuite et sans publicité. C'est un projet fait pour la maison, mais si ça peut vous éviter la corvée du dimanche soir, servez-vous.
+## Try it
+
+The app is live at [helofraiche.robinmonteil.fr](https://helofraiche.robinmonteil.fr), free and ad-free. It's a project built for home, but if it can spare you the Sunday evening chore, help yourself.
