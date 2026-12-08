@@ -1,0 +1,274 @@
+---
+import BaseHead from "../components/BaseHead.astro";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import { SITE_TITLE } from "../consts";
+import {
+	LINKEDIN_URL,
+	experiences,
+	headline,
+	lookingFor,
+	outsideWork,
+	skills,
+	summary,
+} from "../data/profile";
+
+const title = `About | ${SITE_TITLE}`;
+const description =
+	headline || "Robin Monteil's background, experience and skills.";
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={title} description={description} />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<section class="intro">
+				<img
+					src="/robin-monteil.jpg"
+					alt="Robin Monteil"
+					width="120"
+					height="120"
+					class="avatar"
+				/>
+				<div>
+					<h1>About me</h1>
+					{headline && <p class="headline">{headline}</p>}
+				</div>
+			</section>
+
+			<a
+				class="linkedin-cta"
+				href={LINKEDIN_URL}
+				target="_blank"
+				rel="noopener noreferrer"
+			>
+				<svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"
+					><path
+						fill="currentColor"
+						d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"
+					></path></svg
+				>
+				See my full profile on LinkedIn
+			</a>
+
+			{
+				summary.length > 0 && (
+					<section>
+						<h2>Summary</h2>
+						{summary.map((p) => <p>{p}</p>)}
+					</section>
+				)
+			}
+
+			{
+				experiences.length > 0 && (
+					<section>
+						<h2>Experience</h2>
+						<ol class="timeline">
+							{experiences.map((xp) => (
+								<li>
+									<h3>
+										{xp.role}
+										<span class="company"> · {xp.company}</span>
+									</h3>
+									<p class="meta">
+										{xp.period}
+									</p>
+									{xp.summary && <p>{xp.summary}</p>}
+									{xp.highlights && (
+										<ul class="highlights">
+											{xp.highlights.map((h) => (
+												<li>{h}</li>
+											))}
+										</ul>
+									)}
+								</li>
+							))}
+						</ol>
+					</section>
+				)
+			}
+
+			{
+				skills.length > 0 && (
+					<section>
+						<h2>Skills</h2>
+						<ul class="skills">
+							{skills.map((s) => <li>{s}</li>)}
+						</ul>
+					</section>
+				)
+			}
+
+			<section class="two-cols">
+				<div>
+					<h2>What I'm looking for</h2>
+					<p>{lookingFor}</p>
+				</div>
+				<div>
+					<h2>Outside work</h2>
+					<p>{outsideWork}</p>
+				</div>
+			</section>
+
+			<section class="outro">
+				<p>Want the details, recommendations or to get in touch?</p>
+				<a
+					class="linkedin-cta"
+					href={LINKEDIN_URL}
+					target="_blank"
+					rel="noopener noreferrer">Connect with me on LinkedIn</a
+				>
+			</section>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.intro {
+		display: flex;
+		align-items: center;
+		gap: 1.5rem;
+		margin-bottom: 1.5rem;
+	}
+	.intro h1 {
+		margin: 0;
+	}
+	.headline {
+		margin: 0.5rem 0 0;
+		font-size: 1.15rem;
+		color: rgb(var(--gray-dark));
+	}
+	.avatar {
+		width: 120px;
+		height: 120px;
+		border-radius: 1rem;
+		object-fit: cover;
+		box-shadow: var(--box-shadow);
+		flex-shrink: 0;
+	}
+	.linkedin-cta {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6rem;
+		padding: 0.85rem 1.4rem;
+		background: #0a66c2;
+		color: white;
+		font-weight: 700;
+		font-size: 1.05rem;
+		border-radius: 999px;
+		text-decoration: none;
+		box-shadow: 0 4px 14px rgba(10, 102, 194, 35%);
+		transition: background 0.2s ease, transform 0.2s ease;
+	}
+	.linkedin-cta:hover,
+	.linkedin-cta:focus-visible {
+		background: #004182;
+		color: white;
+		transform: translateY(-1px);
+	}
+	section {
+		margin-top: 2.5rem;
+	}
+	h2 {
+		font-size: 1.6rem;
+		margin-bottom: 1rem;
+	}
+	.timeline {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		border-left: 2px solid rgba(var(--gray), 25%);
+	}
+	.timeline li {
+		position: relative;
+		padding: 0 0 1.5rem 1.25rem;
+	}
+	.timeline li::before {
+		content: "";
+		position: absolute;
+		left: -7px;
+		top: 0.45rem;
+		width: 12px;
+		height: 12px;
+		border-radius: 999px;
+		background: var(--accent);
+	}
+	.timeline h3 {
+		margin: 0;
+		font-size: 1.15rem;
+	}
+	.company {
+		font-weight: 400;
+		color: rgb(var(--gray-dark));
+	}
+	.meta {
+		margin: 0.25rem 0 0.5rem;
+		font-size: 0.9rem;
+		color: rgb(var(--gray));
+	}
+	.timeline p:not(.meta) {
+		margin: 0;
+	}
+	.timeline .highlights {
+		margin: 0.5rem 0 0;
+		padding-left: 1.1rem;
+	}
+	.timeline .highlights li {
+		padding: 0 0 0.3rem;
+	}
+	.timeline .highlights li::before {
+		content: none;
+	}
+	.two-cols {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 2rem;
+	}
+	.two-cols h2 {
+		font-size: 1.3rem;
+	}
+	.skills {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		list-style: none;
+		padding: 0;
+	}
+	.skills li {
+		padding: 0.35rem 0.85rem;
+		border-radius: 999px;
+		background: rgba(var(--gray-light), 100%);
+		color: rgb(var(--gray-dark));
+		font-size: 0.95rem;
+	}
+	.outro {
+		text-align: center;
+		padding: 2rem 1rem;
+		border-radius: 1rem;
+		background: rgba(10, 102, 194, 6%);
+	}
+	.outro p {
+		margin-top: 0;
+	}
+	@media (max-width: 720px) {
+		.two-cols {
+			grid-template-columns: 1fr;
+			gap: 0;
+		}
+		.intro {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+		.linkedin-cta {
+			width: 100%;
+			justify-content: center;
+			box-sizing: border-box;
+		}
+	}
+</style>
