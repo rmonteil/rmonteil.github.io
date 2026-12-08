@@ -8,11 +8,13 @@ import robotsTxt from 'astro-robots-txt';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://robinmonteil.fr',
+  site: 'https://www.robinmonteil.fr',
 
   integrations: [
     mdx(),
     sitemap(),
-    robotsTxt(),
+    robotsTxt({
+      sitemap: 'https://www.robinmonteil.fr/sitemap.xml',
+    }),
   ],
 });
