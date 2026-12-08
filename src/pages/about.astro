@@ -5,9 +5,10 @@ import Header from "../components/Header.astro";
 import { SITE_TITLE } from "../consts";
 import {
 	LINKEDIN_URL,
-	education,
 	experiences,
 	headline,
+	lookingFor,
+	outsideWork,
 	skills,
 	summary,
 } from "../data/profile";
@@ -76,31 +77,18 @@ const description =
 									</h3>
 									<p class="meta">
 										{xp.period}
-										{xp.location && ` · ${xp.location}`}
 									</p>
 									{xp.summary && <p>{xp.summary}</p>}
+									{xp.highlights && (
+										<ul class="highlights">
+											{xp.highlights.map((h) => (
+												<li>{h}</li>
+											))}
+										</ul>
+									)}
 								</li>
 							))}
 						</ol>
-					</section>
-				)
-			}
-
-			{
-				education.length > 0 && (
-					<section>
-						<h2>Education</h2>
-						<ul class="timeline">
-							{education.map((ed) => (
-								<li>
-									<h3>{ed.school}</h3>
-									<p class="meta">
-										{ed.degree}
-										{ed.period && ` · ${ed.period}`}
-									</p>
-								</li>
-							))}
-						</ul>
 					</section>
 				)
 			}
@@ -115,6 +103,17 @@ const description =
 					</section>
 				)
 			}
+
+			<section class="two-cols">
+				<div>
+					<h2>What I'm looking for</h2>
+					<p>{lookingFor}</p>
+				</div>
+				<div>
+					<h2>Outside work</h2>
+					<p>{outsideWork}</p>
+				</div>
+			</section>
 
 			<section class="outro">
 				<p>Want the details, recommendations or to get in touch?</p>
@@ -216,6 +215,24 @@ const description =
 	.timeline p:not(.meta) {
 		margin: 0;
 	}
+	.timeline .highlights {
+		margin: 0.5rem 0 0;
+		padding-left: 1.1rem;
+	}
+	.timeline .highlights li {
+		padding: 0 0 0.3rem;
+	}
+	.timeline .highlights li::before {
+		content: none;
+	}
+	.two-cols {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 2rem;
+	}
+	.two-cols h2 {
+		font-size: 1.3rem;
+	}
 	.skills {
 		display: flex;
 		flex-wrap: wrap;
@@ -240,6 +257,10 @@ const description =
 		margin-top: 0;
 	}
 	@media (max-width: 720px) {
+		.two-cols {
+			grid-template-columns: 1fr;
+			gap: 0;
+		}
 		.intro {
 			flex-direction: column;
 			align-items: flex-start;
