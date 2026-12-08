@@ -13,6 +13,8 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap(),
-    robotsTxt(),
+    robotsTxt({
+      sitemap: 'https://robinmonteil.fr/sitemap.xml',
+    }),
   ],
 });
