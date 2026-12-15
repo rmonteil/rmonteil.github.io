@@ -1,6 +1,14 @@
 ---
 import { SITE_TITLE } from "../consts";
+import { type Lang, ui } from "../i18n";
 import HeaderLink from "./HeaderLink.astro";
+
+interface Props {
+	lang?: Lang;
+}
+
+const { lang = "en" } = Astro.props;
+const t = ui[lang];
 ---
 
 <header>
@@ -18,9 +26,9 @@ import HeaderLink from "./HeaderLink.astro";
 			</a>
 		</h2>
 		<div class="internal-links">
-			<HeaderLink href="/">Home</HeaderLink>
-			<HeaderLink href="/blog">Blog</HeaderLink>
-			<HeaderLink href="/about">About</HeaderLink>
+			<HeaderLink href="/">{t.home}</HeaderLink>
+			<HeaderLink href={lang === "fr" ? "/fr/blog" : "/blog"}>{t.blog}</HeaderLink>
+			<HeaderLink href="/about" hreflang={lang === "fr" ? "en" : undefined}>{t.about}</HeaderLink>
 		</div>
 		<div class="social-links">
 			<a href="https://github.com/rmonteil" target="_blank">
@@ -93,6 +101,13 @@ import HeaderLink from "./HeaderLink.astro";
 		}
 		.social-links {
 			display: none;
+		}
+		/* « Accueil » et « À propos » sont plus longs que « Home » et « About » */
+		.internal-links {
+			white-space: nowrap;
+		}
+		nav a {
+			padding: 1em 0.35em;
 		}
 	}
 </style>
