@@ -6,9 +6,10 @@ import FormattedDate from "../../components/FormattedDate.astro";
 import Header from "../../components/Header.astro";
 import { SITE_DESCRIPTION, SITE_TITLE } from "../../consts";
 import { generatePostSlug } from "../../utils/slug";
+import { sortPostsNewestFirst } from "../../utils/sort";
 
-const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
-	(a, b) => a.data.pubDate.valueOf() - b.data.pubDate.valueOf(),
+const posts = sortPostsNewestFirst(
+	await getCollection("blog", ({ data }) => !data.draft),
 );
 ---
 
