@@ -1,0 +1,44 @@
+---
+import BaseHead from "../../../components/BaseHead.astro";
+import Footer from "../../../components/Footer.astro";
+import Header from "../../../components/Header.astro";
+import PostList from "../../../components/PostList.astro";
+import { SITE_DESCRIPTION, SITE_TITLE } from "../../../consts";
+import { getPosts } from "../../../i18n";
+import { sortPostsNewestFirst } from "../../../utils/sort";
+
+const posts = sortPostsNewestFirst(await getPosts("fr"));
+---
+
+<!doctype html>
+<html lang="fr">
+	<head>
+		<BaseHead
+			title={SITE_TITLE}
+			description={SITE_DESCRIPTION}
+			lang="fr"
+			alternates={[{ lang: "en", href: "/blog/" }]}
+		/>
+		<style>
+			main {
+				width: 960px;
+			}
+			.lang-switch {
+				margin: 0 0 1.5rem 0;
+				text-align: right;
+			}
+		</style>
+	</head>
+	<body>
+		<Header lang="fr" />
+		<main>
+			<section>
+				<p class="lang-switch">
+					<a href="/blog/" hreflang="en" lang="en">Read the blog in English</a>
+				</p>
+				<PostList posts={posts} lang="fr" />
+			</section>
+		</main>
+		<Footer />
+	</body>
+</html>

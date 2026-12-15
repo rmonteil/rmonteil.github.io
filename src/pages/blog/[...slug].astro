@@ -1,21 +1,32 @@
 ---
 import { type CollectionEntry, getCollection } from "astro:content";
 import BlogPost from "../../layouts/BlogPost.astro";
+import { postHref } from "../../i18n";
 import { generatePostSlug } from "../../utils/slug";
 
 export async function getStaticPaths() {
 	const posts = await getCollection("blog", ({ data }) => !data.draft);
-	return posts.map((post) => ({
-		params: { slug: generatePostSlug(post) },
-		props: post,
-	}));
+	const fr = await getCollection("blog-fr", ({ data }) => !data.draft);
+	return posts.map((post) => {
+		const translation = fr.find((p) => p.slug === post.slug);
+		return {
+			params: { slug: generatePostSlug(post) },
+			props: {
+				post,
+				alternate: translation && { lang: "fr" as const, href: postHref(translation, "fr") },
+			},
+		};
+	});
 }
-type Props = CollectionEntry<"blog">;
+type Props = {
+	post: CollectionEntry<"blog">;
+	alternate?: { lang: "fr"; href: string };
+};
 
-const post = Astro.props;
+const { post, alternate } = Astro.props;
 const { Content } = await post.render();
 ---
 
-<BlogPost {...post.data}>
+<BlogPost {...post.data} lang="en" alternate={alternate}>
 	<Content />
 </BlogPost>

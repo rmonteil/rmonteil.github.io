@@ -1,0 +1,33 @@
+---
+import { type CollectionEntry, getCollection } from "astro:content";
+import BlogPost from "../../../layouts/BlogPost.astro";
+import { postHref } from "../../../i18n";
+import { generatePostSlug } from "../../../utils/slug";
+
+// Version française des articles : /fr/blog/AAAA-MM-JJ-<fichier>/
+export async function getStaticPaths() {
+	const posts = await getCollection("blog-fr", ({ data }) => !data.draft);
+	const en = await getCollection("blog", ({ data }) => !data.draft);
+	return posts.map((post) => {
+		const original = en.find((p) => p.slug === post.slug);
+		return {
+			params: { slug: generatePostSlug(post) },
+			props: {
+				post,
+				alternate: original && { lang: "en" as const, href: postHref(original, "en") },
+			},
+		};
+	});
+}
+type Props = {
+	post: CollectionEntry<"blog-fr">;
+	alternate?: { lang: "en"; href: string };
+};
+
+const { post, alternate } = Astro.props;
+const { Content } = await post.render();
+---
+
+<BlogPost {...post.data} lang="fr" alternate={alternate}>
+	<Content />
+</BlogPost>

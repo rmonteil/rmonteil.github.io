@@ -12,7 +12,13 @@ export default defineConfig({
 
   integrations: [
     mdx(),
-    sitemap(),
+    sitemap({
+      // Relie chaque page /fr/... à sa version anglaise (xhtml:link hreflang)
+      i18n: {
+        defaultLocale: 'en',
+        locales: { en: 'en', fr: 'fr' },
+      },
+    }),
     robotsTxt({
       sitemap: 'https://www.robinmonteil.fr/sitemap.xml',
     }),
