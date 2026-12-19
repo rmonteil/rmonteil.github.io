@@ -6,16 +6,24 @@ import FormattedDate from "../components/FormattedDate.astro";
 import Header from "../components/Header.astro";
 import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
 import { generatePostSlug } from "../utils/slug";
+import { graph, person, website } from "../utils/schema";
 import { sortPostsNewestFirst } from "../utils/sort";
 
 const allPosts = await getCollection("blog", ({ data }) => !data.draft);
 const sortedPosts = sortPostsNewestFirst(allPosts).slice(0, 3);
+const title = `${SITE_TITLE}, full-stack developer`;
+const jsonLd = graph(website(), person());
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<BaseHead
+			title={title}
+			description={SITE_DESCRIPTION}
+			type="profile"
+			jsonLd={jsonLd}
+		/>
 	</head>
 	<body>
 		<Header />
@@ -29,18 +37,22 @@ const sortedPosts = sortPostsNewestFirst(allPosts).slice(0, 3);
 						what I learn along the way.
 					</p>
 					<nav class="hero-links">
-						<a href="/about">About</a>
-						<a href="/blog">Blog</a>
-						<a href="https://github.com/rmonteil" target="_blank"
-							>GitHub</a
+						<a href="/about/">About</a>
+						<a href="/blog/">Blog</a>
+						<a
+							href="https://github.com/rmonteil"
+							target="_blank"
+							rel="me noopener">GitHub</a
 						>
 						<a
 							href="https://keybase.io/robinmonteil"
-							target="_blank">Keybase</a
+							target="_blank"
+							rel="me noopener">Keybase</a
 						>
 						<a
 							href="https://www.linkedin.com/in/robinmonteil/"
-							target="_blank">LinkedIn</a
+							target="_blank"
+							rel="me noopener">LinkedIn</a
 						>
 					</nav>
 				</div>
@@ -49,6 +61,9 @@ const sortedPosts = sortPostsNewestFirst(allPosts).slice(0, 3);
 						src="/robin-monteil.jpg"
 						alt="Robin Monteil"
 						class="avatar-image"
+						width="220"
+						height="220"
+						fetchpriority="high"
 					/>
 				</div>
 			</div>
@@ -83,7 +98,7 @@ const sortedPosts = sortPostsNewestFirst(allPosts).slice(0, 3);
 				</div>
 				{
 					sortedPosts.length ? (
-						<a href="/blog" class="view-all-link">
+						<a href="/blog/" class="view-all-link">
 							View all articles →
 						</a>
 					) : null

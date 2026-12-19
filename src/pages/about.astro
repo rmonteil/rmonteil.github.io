@@ -12,16 +12,37 @@ import {
 	skills,
 	summary,
 } from "../data/profile";
+import { breadcrumb, graph, person, PERSON_ID, WEBSITE_ID } from "../utils/schema";
 
 const title = `About | ${SITE_TITLE}`;
-const description =
-	headline || "Robin Monteil's background, experience and skills.";
+const description = `Robin Monteil's background: ${headline} Experience, skills and what I'm looking for.`;
+const jsonLd = graph(
+	{
+		"@type": "ProfilePage",
+		"@id": new URL("/about/#page", Astro.site).href,
+		url: new URL("/about/", Astro.site).href,
+		name: title,
+		inLanguage: "en",
+		isPartOf: { "@id": WEBSITE_ID },
+		mainEntity: { "@id": PERSON_ID },
+	},
+	{ ...person(), description: headline, knowsAbout: skills },
+	breadcrumb([
+		{ name: "Home", path: "/" },
+		{ name: "About", path: "/about/" },
+	]),
+);
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={title} description={description} />
+		<BaseHead
+			title={title}
+			description={description}
+			type="profile"
+			jsonLd={jsonLd}
+		/>
 	</head>
 	<body>
 		<Header />
@@ -44,7 +65,7 @@ const description =
 				class="linkedin-cta"
 				href={LINKEDIN_URL}
 				target="_blank"
-				rel="noopener noreferrer"
+				rel="me noopener"
 			>
 				<svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"
 					><path
@@ -121,7 +142,7 @@ const description =
 					class="linkedin-cta"
 					href={LINKEDIN_URL}
 					target="_blank"
-					rel="noopener noreferrer">Connect with me on LinkedIn</a
+					rel="me noopener">Connect with me on LinkedIn</a
 				>
 			</section>
 		</main>

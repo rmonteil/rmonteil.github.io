@@ -1,6 +1,6 @@
 ---
 title: 'Robliv, pour savoir quels livres sont sur mes étagères'
-description: "Une appli de bibliothèque perso pour les livres et les BD : on scanne les codes-barres à la suite, les séries sont reconnues toutes seules, et tout se synchronise par mon propre Google Drive."
+description: "Une appli de bibliothèque perso pour livres et BD : scan des codes-barres en rafale, séries reconnues toutes seules, synchro par mon propre Google Drive."
 pubDate: '2026-12-15'
 heroImage: '/blog/robliv.jpg'
 ---

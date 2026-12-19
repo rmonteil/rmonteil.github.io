@@ -13,7 +13,7 @@ const t = ui[lang];
 
 <header>
 	<nav>
-		<h2>
+		<div class="site-title">
 			<a href="/">
 				<img
 					class="header-avatar"
@@ -24,15 +24,15 @@ const t = ui[lang];
 				/>
 				{SITE_TITLE}
 			</a>
-		</h2>
+		</div>
 		<div class="internal-links">
 			<HeaderLink href="/">{t.home}</HeaderLink>
-			<HeaderLink href={lang === "fr" ? "/fr/blog" : "/blog"}>{t.blog}</HeaderLink>
-			<HeaderLink href="/about" hreflang={lang === "fr" ? "en" : undefined}>{t.about}</HeaderLink>
+			<HeaderLink href={t.blogHref}>{t.blog}</HeaderLink>
+			<HeaderLink href="/about/" hreflang={lang === "fr" ? "en" : undefined}>{t.about}</HeaderLink>
 		</div>
 		<div class="social-links">
-			<a href="https://github.com/rmonteil" target="_blank">
-				<span class="sr-only">Go to Robin Monteil's GitHub repo</span>
+			<a href="https://github.com/rmonteil" target="_blank" rel="me noopener">
+				<span class="sr-only">Robin Monteil on GitHub</span>
 				<svg
 					viewBox="0 0 16 16"
 					aria-hidden="true"
@@ -54,13 +54,15 @@ const t = ui[lang];
 		background: white;
 		box-shadow: 0 2px 8px rgba(var(--black), 5%);
 	}
-	h2 {
+	.site-title {
 		margin: 0;
 		font-size: 1em;
+		font-weight: 700;
+		line-height: 1.2;
 	}
 
-	h2 a,
-	h2 a.active {
+	.site-title a,
+	.site-title a.active {
 		text-decoration: none;
 	}
 	nav {
@@ -68,7 +70,7 @@ const t = ui[lang];
 		align-items: center;
 		justify-content: space-between;
 	}
-	h2 a {
+	.site-title a {
 		display: inline-flex;
 		align-items: center;
 		gap: 0.5rem;

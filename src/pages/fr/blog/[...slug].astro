@@ -2,6 +2,7 @@
 import { type CollectionEntry, getCollection } from "astro:content";
 import BlogPost from "../../../layouts/BlogPost.astro";
 import { postHref } from "../../../i18n";
+import { sortPostsNewestFirst } from "../../../utils/sort";
 import { generatePostSlug } from "../../../utils/slug";
 
 // Version française des articles : /fr/blog/AAAA-MM-JJ-<fichier>/
@@ -14,6 +15,7 @@ export async function getStaticPaths() {
 			params: { slug: generatePostSlug(post) },
 			props: {
 				post,
+				related: sortPostsNewestFirst(posts.filter((p) => p.slug !== post.slug)).slice(0, 3),
 				alternate: original && { lang: "en" as const, href: postHref(original, "en") },
 			},
 		};
@@ -21,13 +23,14 @@ export async function getStaticPaths() {
 }
 type Props = {
 	post: CollectionEntry<"blog-fr">;
+	related: CollectionEntry<"blog-fr">[];
 	alternate?: { lang: "en"; href: string };
 };
 
-const { post, alternate } = Astro.props;
+const { post, alternate, related } = Astro.props;
 const { Content } = await post.render();
 ---
 
-<BlogPost {...post.data} lang="fr" alternate={alternate}>
+<BlogPost {...post.data} lang="fr" alternate={alternate} related={related}>
 	<Content />
 </BlogPost>

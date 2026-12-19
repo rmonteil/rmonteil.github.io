@@ -1,6 +1,6 @@
 ---
 title: 'La Sardine Borgne, un point and click de pirates dans le navigateur'
-description: "Un petit jeu d'aventure point and click dans l'esprit des jeux de pirates déjantés des années 90, avec son histoire, ses personnages et son pixel art, jouable dans le navigateur."
+description: "Un petit point and click de pirates dans l'esprit des jeux déjantés des années 90, avec son histoire et son pixel art, jouable dans le navigateur."
 pubDate: '2026-12-12'
 heroImage: '/blog/sardine-borgne.jpg'
 ---

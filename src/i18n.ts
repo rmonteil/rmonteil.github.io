@@ -16,6 +16,12 @@ export const ui = {
 		lastUpdated: 'Last updated on',
 		otherVersion: 'Lire en français',
 		ogLocale: 'en_US',
+		moreArticles: 'More articles',
+		blogTitle: 'Blog',
+		blogDescription:
+			'Articles by Robin Monteil about the apps he builds on his own time: web apps, Android, GNOME Shell extensions, home automation and games.',
+		rssHref: '/rss.xml',
+		rssTitle: 'Robin Monteil (English)',
 	},
 	fr: {
 		home: 'Accueil',
@@ -26,6 +32,12 @@ export const ui = {
 		lastUpdated: 'Mis à jour le',
 		otherVersion: 'Read in English',
 		ogLocale: 'fr_FR',
+		moreArticles: 'Autres articles',
+		blogTitle: 'Blog',
+		blogDescription:
+			'Les articles de Robin Monteil sur les applis qu’il construit sur son temps libre : web, Android, extensions GNOME Shell, domotique et jeux.',
+		rssHref: '/fr/rss.xml',
+		rssTitle: 'Robin Monteil (français)',
 	},
 } as const;
 
