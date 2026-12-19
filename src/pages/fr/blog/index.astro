@@ -3,19 +3,46 @@ import BaseHead from "../../../components/BaseHead.astro";
 import Footer from "../../../components/Footer.astro";
 import Header from "../../../components/Header.astro";
 import PostList from "../../../components/PostList.astro";
-import { SITE_DESCRIPTION, SITE_TITLE } from "../../../consts";
-import { getPosts } from "../../../i18n";
+import { SITE_TITLE } from "../../../consts";
+import { getPosts, postHref, ui } from "../../../i18n";
+import { breadcrumb, graph, PERSON_ID, WEBSITE_ID } from "../../../utils/schema";
 import { sortPostsNewestFirst } from "../../../utils/sort";
 
 const posts = sortPostsNewestFirst(await getPosts("fr"));
+const t = ui.fr;
+const title = `Le blog en français | ${SITE_TITLE}`;
+const jsonLd = graph(
+	{
+		"@type": "Blog",
+		"@id": new URL(t.blogHref + "#blog", Astro.site).href,
+		url: new URL(t.blogHref, Astro.site).href,
+		name: title,
+		description: t.blogDescription,
+		inLanguage: "fr",
+		author: { "@id": PERSON_ID },
+		isPartOf: { "@id": WEBSITE_ID },
+		blogPost: posts.map((post) => ({
+			"@type": "BlogPosting",
+			"@id": new URL(postHref(post, "fr") + "#article", Astro.site).href,
+			headline: post.data.title,
+			url: new URL(postHref(post, "fr"), Astro.site).href,
+			datePublished: post.data.pubDate.toISOString(),
+		})),
+	},
+	breadcrumb([
+		{ name: t.home, path: "/" },
+		{ name: t.blogTitle, path: t.blogHref },
+	]),
+);
 ---
 
 <!doctype html>
 <html lang="fr">
 	<head>
 		<BaseHead
-			title={SITE_TITLE}
-			description={SITE_DESCRIPTION}
+			title={title}
+			description={t.blogDescription}
+			jsonLd={jsonLd}
 			lang="fr"
 			alternates={[{ lang: "en", href: "/blog/" }]}
 		/>
@@ -23,9 +50,19 @@ const posts = sortPostsNewestFirst(await getPosts("fr"));
 			main {
 				width: 960px;
 			}
+			.blog-header {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: baseline;
+				justify-content: space-between;
+				gap: 0.5rem 1rem;
+				margin-bottom: 1.5rem;
+			}
+			.blog-header h1 {
+				margin: 0;
+			}
 			.lang-switch {
-				margin: 0 0 1.5rem 0;
-				text-align: right;
+				margin: 0;
 			}
 		</style>
 	</head>
@@ -33,9 +70,12 @@ const posts = sortPostsNewestFirst(await getPosts("fr"));
 		<Header lang="fr" />
 		<main>
 			<section>
-				<p class="lang-switch">
-					<a href="/blog/" hreflang="en" lang="en">Read the blog in English</a>
-				</p>
+				<div class="blog-header">
+					<h1>{t.blogTitle}</h1>
+					<p class="lang-switch">
+						<a href="/blog/" hreflang="en" lang="en">Read the blog in English</a>
+					</p>
+				</div>
 				<PostList posts={posts} lang="fr" />
 			</section>
 		</main>
